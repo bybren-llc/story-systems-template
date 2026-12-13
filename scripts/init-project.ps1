@@ -61,7 +61,7 @@ if ([string]::IsNullOrWhiteSpace($ProjectName)) {
 # The name flows into file names, JSON, and the npx init-readme call, where characters such
 # as & or quotes could change how cmd.exe parses the npx.cmd shim (CWE-78). -cnotmatch is
 # case-sensitive, so capitals are rejected too.
-if ($ProjectName -cnotmatch '^[a-z0-9]+(-[a-z0-9]+)*$') {
+if ($ProjectName -cnotmatch '^[a-z0-9]+(-[a-z0-9]+)*\z') {
     Write-Red "Error: Project name must be lowercase letters, numbers, and single hyphens (for example: midnight-diner)"
     exit 1
 }

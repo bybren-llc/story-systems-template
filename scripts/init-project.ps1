@@ -57,6 +57,14 @@ if ([string]::IsNullOrWhiteSpace($ProjectName)) {
     Write-Red "Error: Project name is required"
     exit 1
 }
+# Enforce the documented lowercase-hyphenated format before any file is written or npx runs.
+# The name flows into file names, JSON, and the npx init-readme call, where characters such
+# as & or quotes could change how cmd.exe parses the npx.cmd shim (CWE-78). -cnotmatch is
+# case-sensitive, so capitals are rejected too.
+if ($ProjectName -cnotmatch '^[a-z0-9]+(-[a-z0-9]+)*\z') {
+    Write-Red "Error: Project name must be lowercase letters, numbers, and single hyphens (for example: midnight-diner)"
+    exit 1
+}
 
 # Validate project type.
 # novel and film-production are refused rather than scaffolded: the harness ships 35
@@ -552,12 +560,15 @@ foreach ($dir in $placeholderDirs) {
 # $LASTEXITCODE has to be checked explicitly.
 Write-Host "Generating project README..."
 try {
-    npx @wtfb/cli init-readme --title $ProjectTitle --type $ProjectType
+    # '@wtfb/cli' is quoted deliberately. In PowerShell argument mode a bare leading @ is the
+    # splatting operator, so an unquoted @wtfb/cli risks being parsed as a splat rather than a
+    # package name. Quoting removes the ambiguity; it cannot be exercised on a non-Windows CI.
+    npx '@wtfb/cli' init-readme --title $ProjectTitle --type $ProjectType
     if ($LASTEXITCODE -ne 0) { throw "npx exited with $LASTEXITCODE" }
 } catch {
     Write-Yellow "  README generation failed: $_"
     Write-Yellow "  Everything else was created. Retry with:"
-    Write-Yellow "    npx @wtfb/cli init-readme --title `"$ProjectTitle`" --type `"$ProjectType`""
+    Write-Yellow "    npx '@wtfb/cli' init-readme --title `"$ProjectTitle`" --type `"$ProjectType`""
     Write-Yellow "  If it keeps failing, check network access to the npm registry."
 }
 

@@ -263,9 +263,11 @@ Now we bring in your AI team.
 You now have your project open with Claude Code. The big text box at the bottom is where you talk
 to your AI team.
 
-> **You are always in control in Manual mode.** As long as the mode menu says **Manual**, Claude
-> shows you every change and waits for you to click **Accept** or **Reject** before anything
-> happens to your files. Nothing is edited or run without your approval. A new session can start
+> **You are in control in Manual mode.** As long as the mode menu says **Manual**, Claude asks
+> before it edits a file or runs a command, and waits for you to click **Accept** or **Reject**.
+> Two limits to know: when you approve a command (such as the setup script in Part E), that one
+> command can change several files at once without a separate diff for each, and if you choose an
+> "always allow" option, similar actions later run without asking again. A new session can start
 > in another mode, so check the menu each time you open the project.
 
 ---
@@ -375,8 +377,9 @@ You do not have to use commands at all. You can simply type things like:
 - "Write an opening scene: a lighthouse keeper finds a message in a bottle."
 - "Read my beat sheet and tell me if Act Two is too slow."
 
-In Manual mode, every change Claude makes to a file is shown to you first, in that diff view with
-**Accept** and **Reject** buttons. Nothing happens to your screenplay without your approval.
+In Manual mode, each file edit Claude proposes is shown to you first, in that diff view with
+**Accept** and **Reject** buttons. The limits from Part D still apply: an approved command can
+change several files at once, and an "always allow" choice skips later prompts.
 
 ---
 
@@ -394,9 +397,11 @@ Please save my work: commit these changes with a short message describing them.
 ```
 
 Claude will show you the commit and wait for your OK. Then switch to **GitHub Desktop** and click
-**Push origin** at the top to upload it, which is your online backup. Claude does not push for
-you here: the template's safety guard stops Claude from pushing straight to `main`, the
-branch a new project starts on. GitHub Desktop is not affected by that guard.
+**Push origin** at the top to upload it, which is your online backup. Do the push in GitHub
+Desktop rather than asking Claude: the template includes a safety guard meant to stop Claude
+from pushing straight to `main`, the branch a new project starts on. The guard catches the
+usual push command but not every variation, so do not rely on it alone. If Claude ever offers
+to push to `main`, click **Reject** and push from GitHub Desktop instead.
 
 ### Or use GitHub Desktop (buttons only)
 

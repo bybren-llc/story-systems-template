@@ -478,8 +478,8 @@
         <li>Check the permission mode menu next to it. If it shows anything other than <strong>Manual</strong> (for example <strong>Accept edits</strong>), click it and choose <strong>Manual</strong> before you send your first message.</li>
       </ol>
       <div class="box key">
-        <span class="label">You are always in control in Manual mode</span>
-        <p>As long as the mode menu says <strong>Manual</strong>, Claude shows you every change and waits for your <strong>Accept</strong> or <strong>Reject</strong> before anything happens to your files. Nothing is edited or run without your OK. A new session can start in another mode, so check the menu each time you open the project.</p>
+        <span class="label">You are in control in Manual mode</span>
+        <p>As long as the mode menu says <strong>Manual</strong>, Claude asks before it edits a file or runs a command, and waits for your <strong>Accept</strong> or <strong>Reject</strong>. Two limits to know: when you approve a command (such as the setup script in Part E), that one command can change several files at once without a separate diff for each, and if you choose an "always allow" option, similar actions later run without asking again. A new session can start in another mode, so check the menu each time you open the project.</p>
       </div>
     </section>
 
@@ -564,7 +564,7 @@ screenplay project named my-first-script. Show me each command before you run it
         <li>"Write an opening scene: a lighthouse keeper finds a message in a bottle."</li>
         <li>"Read my beat sheet and tell me if Act Two is too slow."</li>
       </ul>
-      <p>In Manual mode, every change Claude makes to a file is shown to you first, in the diff view with <strong>Accept</strong> and <strong>Reject</strong> buttons. Nothing happens to your screenplay without your approval.</p>
+      <p>In Manual mode, each file edit Claude proposes is shown to you first, in the diff view with <strong>Accept</strong> and <strong>Reject</strong> buttons. The limits from Part D still apply: an approved command can change several files at once, and an "always allow" choice skips later prompts.</p>
     </section>
 
     <!-- PART G -->
@@ -578,7 +578,7 @@ screenplay project named my-first-script. Show me each command before you run it
         <pre>Please save my work: commit these changes with a short message describing
 them.</pre>
       </div>
-      <p>Claude shows you the commit and waits for your OK. Then switch to <strong>GitHub Desktop</strong> and click <strong>Push origin</strong> at the top to upload it, which is your online backup. Claude does not push for you here: the template's safety guard stops Claude from pushing straight to <code>main</code>, the branch a new project starts on. GitHub Desktop is not affected by that guard.</p>
+      <p>Claude shows you the commit and waits for your OK. Then switch to <strong>GitHub Desktop</strong> and click <strong>Push origin</strong> at the top to upload it, which is your online backup. Do the push in GitHub Desktop rather than asking Claude: the template includes a safety guard meant to stop Claude from pushing straight to <code>main</code>, the branch a new project starts on. The guard catches the usual push command but not every variation, so do not rely on it alone. If Claude ever offers to push to <code>main</code>, click <strong>Reject</strong> and push from GitHub Desktop instead.</p>
 
       <h3>Or use GitHub Desktop (buttons only)</h3>
       <ol class="steps">

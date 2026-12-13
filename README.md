@@ -175,7 +175,7 @@ Claude Agents ──write──> .fountain file ──view──> BetterFountain
 
 **Full instructions:** [docs/QUICKSTART.md](docs/QUICKSTART.md) - Platform-specific prerequisites, troubleshooting, and step-by-step guide.
 
-**On Windows and new to GitHub or the terminal?** [Windows Beginner's Guide](docs/guides/WINDOWS-BEGINNER-GUIDE.md) ([HTML version](docs/guides/windows-beginner-guide.html)) - A click-by-click, no-terminal setup using the Claude desktop app and GitHub Desktop.
+**On Windows and new to GitHub or the terminal?** [Windows Beginner's Guide](docs/guides/WINDOWS-BEGINNER-GUIDE.md) (also available as an [offline HTML version](docs/guides/windows-beginner-guide.html) - download it, then open it in your browser) - A click-by-click, no-terminal setup using the Claude desktop app and GitHub Desktop.
 
 **New to Claude?** [Get Claude Code](https://claude.com/pricing) - Required for the AI team features.
 

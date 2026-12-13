@@ -155,8 +155,8 @@ interface, so no terminal is required.
 and spelling. You install it once and never think about it again.
 
 1. Go to <https://nodejs.org>.
-2. Click the big button that says **LTS**, which means "the stable version" (for example
-   "20.x.x LTS"). A file like `node-v20.x.x-x64.msi` downloads.
+2. Click the big button that says **LTS**, which means "the stable version." A `.msi`
+   installer file downloads.
 3. Double-click it and click **Next**, **Next**, **Install** all the way through. The defaults
    are correct, so do not change anything.
 4. When it is done, click **Finish**.
@@ -295,6 +295,15 @@ When it finishes, Claude will have created your personal files, including:
 - `templates/beat-sheet.md` and `templates/character-registry.md`, your planning docs.
 - A personalized `README.md` and project settings with your project's name.
 
+**If the README step fails:** the personalized `README.md` is made by a small online tool
+(`npx @wtfb/cli`), so it can fail without internet access. The setup still finishes and says
+"Everything else was created", and all your other files are fine. Once you are online, ask
+Claude to run the retry command the setup printed. For `my-first-script` it is:
+
+```text
+npx '@wtfb/cli' init-readme --title "My First Script" --type "screenplay"
+```
+
 > **About the name you chose:** the setup takes your hyphenated name and makes two things from
 > it. `my-first-script` becomes the file `my-first-script.fountain`, and it becomes the on-screen
 > title "My First Script" (each word capitalized). That is why the name should be lowercase with
@@ -416,8 +425,8 @@ The golden rules for the project name:
 
 - Use all lowercase, for example `midnight-diner`.
 - Use hyphens (`-`) instead of spaces, so not `midnight diner`.
-- Use letters and numbers only, so no `!`, `@`, `.`, `'`, or `/`.
-- No spaces, no capitals, and no punctuation.
+- Use letters, numbers, and hyphens only, so no `!`, `@`, `.`, `'`, or `/`.
+- No spaces and no capitals.
 
 Here is what the setup makes from your name, so you can see why it matters. If you enter
 `midnight-diner`, the system creates the file `midnight-diner.fountain` and sets your screenplay's

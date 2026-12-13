@@ -137,6 +137,7 @@
   main{padding-bottom:80px; min-width:0}
   article{max-width:var(--maxw)}
   section{padding-top:14px; scroll-margin-top:20px}
+  h3[id]{scroll-margin-top:20px}
   h2.sec{
     font-family:var(--serif); font-weight:700; font-size:clamp(23px,3.2vw,30px);
     line-height:1.15; text-wrap:balance; letter-spacing:-.01em;
@@ -374,7 +375,7 @@
       <div class="part"><span class="chip">Part A</span><h2>Install the four tools (once)</h2></div>
       <p>Do these five short steps in order. You never repeat Part A. Once these are on your PC, you are set for every future project.</p>
 
-      <h3>A1. Get a paid Claude plan (required)</h3>
+      <h3 id="a1">A1. Get a paid Claude plan (required)</h3>
       <ol class="steps">
         <li>In a browser, go to <a href="https://claude.ai">claude.ai</a> and sign up (or log in) with your email.</li>
         <li>Go to <a href="https://claude.com/pricing">claude.com/pricing</a> and subscribe to <strong>Claude Pro</strong> (recommended to start) or <strong>Claude Max</strong>.</li>
@@ -394,11 +395,11 @@
         <li>At the top you will see three tabs: <strong>Chat</strong>, <strong>Cowork</strong>, and <strong>Code</strong>. You will use <strong>Code</strong> later. If clicking Code asks you to upgrade, your paid plan is not active yet, so fix that first.</li>
       </ol>
 
-      <h3>A3. Install Node.js (required)</h3>
+      <h3 id="a3">A3. Install Node.js (required)</h3>
       <p><strong>Node.js</strong> is a small free tool the template uses behind the scenes to check formatting and spelling. Install once, forget forever.</p>
       <ol class="steps">
         <li>Go to <a href="https://nodejs.org">nodejs.org</a>.</li>
-        <li>Click the big <strong>LTS</strong> button, which means "the stable version" (for example "20.x.x LTS"). A <code>.msi</code> file downloads.</li>
+        <li>Click the big <strong>LTS</strong> button, which means "the stable version." A <code>.msi</code> installer file downloads.</li>
         <li>Double-click it, then click <strong>Next</strong>, <strong>Next</strong>, <strong>Install</strong>. The defaults are correct, so change nothing, then click <strong>Finish</strong>.</li>
       </ol>
       <div class="box tip">
@@ -406,7 +407,7 @@
         <p>You will not see a new app in your Start menu, which is normal. Node.js works quietly in the background. It is separate from Claude. The Claude app has its own copy of Claude Code, but the template's helper tools need this one.</p>
       </div>
 
-      <h3>A4. Install Git for Windows (required)</h3>
+      <h3 id="a4">A4. Install Git for Windows (required)</h3>
       <p><strong>Git</strong> is the technology GitHub is built on. Claude's <strong>Code</strong> tab needs it installed to work on files on your PC (a "Local" session).</p>
       <ol class="steps">
         <li>Go to <a href="https://git-scm.com/downloads/win">git-scm.com/downloads/win</a> and click <strong>64-bit Git for Windows Setup</strong>.</li>
@@ -501,6 +502,7 @@ screenplay project named my-first-script. Show me each command before you run it
         <li><code>templates/beat-sheet.md</code> and <code>templates/character-registry.md</code>, your planning docs.</li>
         <li>A personalized <code>README.md</code> and project settings carrying your project's name.</li>
       </ul>
+      <p><strong>If the README step fails:</strong> the personalized <code>README.md</code> is made by a small online tool (<code>npx @wtfb/cli</code>), so it can fail without internet access. The setup still finishes and says "Everything else was created", and all your other files are fine. Once you are online, ask Claude to run the retry command the setup printed. For <code>my-first-script</code> it is: <code>npx '@wtfb/cli' init-readme --title "My First Script" --type "screenplay"</code></p>
       <div class="box tip">
         <span class="label">About the name you chose</span>
         <p>Setup turns your hyphenated name into two things: <code>my-first-script</code> becomes the file <code>my-first-script.fountain</code>, and the on-screen title "My First Script" (each word capitalized). That is why the name should be lowercase with hyphens. See the <a href="#naming">Naming cheat-sheet</a>.</p>
@@ -607,8 +609,8 @@ them, then push to GitHub.</pre>
       <ul>
         <li><span class="yes">Yes:</span> all lowercase, for example <code>midnight-diner</code>.</li>
         <li><span class="yes">Yes:</span> hyphens (<code>-</code>) instead of spaces, so not <code>midnight diner</code>.</li>
-        <li><span class="yes">Yes:</span> letters and numbers only, so no <code>! @ . ' /</code>.</li>
-        <li><span class="no">No:</span> no spaces, no capitals, no punctuation.</li>
+        <li><span class="yes">Yes:</span> letters, numbers, and hyphens only, so no <code>! @ . ' /</code>.</li>
+        <li><span class="no">No:</span> no spaces and no capitals.</li>
       </ul>
       <div class="box tip">
         <span class="label">Why it matters</span>
@@ -621,11 +623,11 @@ them, then push to GitHub.</pre>
       <h2 class="sec">Troubleshooting</h2>
       <p>Common first-timer bumps on Windows, and the fix for each.</p>
 
-      <p><strong>The "Code" tab tells me to upgrade.</strong><br>Your paid Claude plan is not active. Revisit <a href="#partA">A1</a>, subscribe to Pro or Max at <a href="https://claude.com/pricing">claude.com/pricing</a>, then restart the Claude app.</p>
+      <p><strong>The "Code" tab tells me to upgrade.</strong><br>Your paid Claude plan is not active. Revisit <a href="#a1">A1</a>, subscribe to Pro or Max at <a href="https://claude.com/pricing">claude.com/pricing</a>, then restart the Claude app.</p>
 
-      <p><strong>"Select folder" or the Local session will not start, or it mentions Git.</strong><br>Git is not installed. Do <a href="#partA">A4</a>, then fully close and reopen the Claude app.</p>
+      <p><strong>"Select folder" or the Local session will not start, or it mentions Git.</strong><br>Git is not installed. Do <a href="#a4">A4</a>, then fully close and reopen the Claude app.</p>
 
-      <p><strong><code>npm</code> is not recognized, or "npm is not installed."</strong><br>Node.js is not installed, or the app was open before you installed it. Do <a href="#partA">A3</a>, then completely close and reopen the Claude app so it sees the new tool, and try Part E again.</p>
+      <p><strong><code>npm</code> is not recognized, or "npm is not installed."</strong><br>Node.js is not installed, or the app was open before you installed it. Do <a href="#a3">A3</a>, then completely close and reopen the Claude app so it sees the new tool, and try Part E again.</p>
 
       <p><strong>The setup script is blocked by a red "execution policy" message.</strong><br>Windows being cautious. Use this version (Claude can run it for you):</p>
       <div class="code">
@@ -702,11 +704,21 @@ them, then push to GitHub.</pre>
       btn.addEventListener('click', function(){
         var pre = btn.closest('.code').querySelector('pre');
         var text = pre.innerText;
-        navigator.clipboard.writeText(text).then(function(){
-          var old = btn.textContent;
-          btn.textContent = 'Copied'; btn.classList.add('done');
+        var old = btn.textContent;
+        function flash(label){
+          btn.textContent = label; btn.classList.add('done');
           setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1600);
-        });
+        }
+        function fallback(){
+          var sel = window.getSelection();
+          var range = document.createRange();
+          range.selectNodeContents(pre);
+          sel.removeAllRanges(); sel.addRange(range);
+          btn.textContent = 'Select + Ctrl-C';
+          setTimeout(function(){ btn.textContent = old; }, 2400);
+        }
+        if (!navigator.clipboard || !navigator.clipboard.writeText) { fallback(); return; }
+        navigator.clipboard.writeText(text).then(function(){ flash('Copied'); }, fallback);
       });
     });
   })();

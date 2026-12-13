@@ -257,13 +257,16 @@ Now we bring in your AI team.
    example `C:\Users\YourName\Documents\GitHub\my-first-script`. Select it and confirm.
 5. Near the send button there is a model dropdown. The default is fine, and you can change it
    later.
+6. Check the permission mode menu next to it. If it shows anything other than **Manual** (for
+   example **Accept edits**), click it and choose **Manual** before you send your first message.
 
 You now have your project open with Claude Code. The big text box at the bottom is where you talk
 to your AI team.
 
-> **You are always in control.** The Code tab starts in "Manual mode." Claude shows you every
-> change and waits for you to click **Accept** or **Reject** before anything happens to your
-> files. Nothing is edited or run without your approval.
+> **You are always in control in Manual mode.** As long as the mode menu says **Manual**, Claude
+> shows you every change and waits for you to click **Accept** or **Reject** before anything
+> happens to your files. Nothing is edited or run without your approval. A new session can start
+> in another mode, so check the menu each time you open the project.
 
 ---
 
@@ -372,8 +375,8 @@ You do not have to use commands at all. You can simply type things like:
 - "Write an opening scene: a lighthouse keeper finds a message in a bottle."
 - "Read my beat sheet and tell me if Act Two is too slow."
 
-Every change Claude makes to a file is shown to you first, in that diff view with **Accept** and
-**Reject** buttons. Nothing happens to your screenplay without your approval.
+In Manual mode, every change Claude makes to a file is shown to you first, in that diff view with
+**Accept** and **Reject** buttons. Nothing happens to your screenplay without your approval.
 
 ---
 
@@ -387,11 +390,13 @@ from another computer later, you save them back to GitHub. There are two easy wa
 In the **Code** tab, just type:
 
 ```text
-Please save my work: commit these changes with a short message describing them,
-then push to GitHub.
+Please save my work: commit these changes with a short message describing them.
 ```
 
-Claude will show you what it is doing and back up your work online.
+Claude will show you the commit and wait for your OK. Then switch to **GitHub Desktop** and click
+**Push origin** at the top to upload it, which is your online backup. Claude does not push for
+you here: the template's safety guard stops Claude from pushing straight to `main`, the
+branch a new project starts on. GitHub Desktop is not affected by that guard.
 
 ### Or use GitHub Desktop (buttons only)
 
